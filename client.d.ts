@@ -13,6 +13,24 @@ export declare namespace achievement {
   export function names(): Array<string>
 }
 export declare namespace apps {
+  export interface BetaInfo {
+    name: string
+    description: string
+    /** The build currently live on this branch. */
+    buildId: number
+    /** Raw EBetaBranchFlags bits. */
+    flags: number
+    /** The default ("public") branch. */
+    isDefault: boolean
+    /** The branch can be selected. */
+    available: boolean
+    /** The branch is password protected. */
+    private: boolean
+    /** The branch the user has selected. */
+    selected: boolean
+    /** The branch whose build is installed. */
+    installed: boolean
+  }
   export function isSubscribedApp(appId: number): boolean
   export function isAppInstalled(appId: number): boolean
   export function isDlcInstalled(appId: number): boolean
@@ -27,6 +45,13 @@ export declare namespace apps {
   export function availableGameLanguages(): Array<string>
   export function currentGameLanguage(): string
   export function currentBetaName(): string | null
+  /**
+   * Every branch Steam knows for this app, the default "public" branch
+   * included (ISteamApps::GetNumBetas and GetBetaInfo). Compare a branch's
+   * buildId with appBuildId() to see whether a newer build is live on the
+   * selected branch. Empty when Steam reports no branches.
+   */
+  export function betas(): Array<BetaInfo>
 }
 export declare namespace auth {
   /**

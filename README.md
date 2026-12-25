@@ -25,6 +25,7 @@ A fork of [steamworks.js](https://github.com/ceifa/steamworks.js) maintained for
 | Leaderboards | none | `leaderboard` namespace: find, find-or-create, score upload, and entry download for global, around-user, and friends ranges |
 | Global stats | none | `global_stats` namespace: aggregated lifetime totals and day-by-day history for stats marked as aggregated |
 | Screenshots | none | `screenshots` namespace: `addToLibrary` for a game-rendered image on disk, `setLocation`, `tagUser`. No overlay needed |
+| Branches | `currentBetaName()` only | `apps.betas()`: every branch with its name, description, live build id and EBetaBranchFlags (default, available, private, selected, installed) |
 
 `init` no longer calls `RequestCurrentStats`. SDK 1.64 removed it: stats and achievements are synchronized by the Steam client before the game process starts, so nothing replaces it.
 
